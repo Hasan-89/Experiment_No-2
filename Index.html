@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hasan's Book Store</title>
+
+  <style>
+    /* ======= GLOBAL RESET ======= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #f3f6fa, #e8f0ff);
+      color: #333;
+    }
+
+    /* ======= HEADER ======= */
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(90deg, #1b4d7a, #0f3057);
+      color: #fff;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    header p {
+      font-size: 1rem;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    header::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #ffcc00;
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    /* ======= NAVIGATION ======= */
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #102d44;
+      padding: 14px 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0%;
+      height: 2px;
+      background-color: #ffcc00;
+      transition: width 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ======= BOOK SECTION ======= */
+    .book-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 30px;
+      padding: 60px 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .book {
+      background-color: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .book img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .book:hover img {
+      transform: scale(1.05);
+    }
+
+    .book-content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .book h3 {
+      color: #1b4d7a;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+    }
+
+    .book p {
+      color: #555;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #009688;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .book:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    /* ======= FOOTER ======= */
+    footer {
+      background: linear-gradient(90deg, #0f3057, #1b4d7a);
+      color: white;
+      text-align: center;
+      padding: 25px 10px;
+      font-size: 0.95rem;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin-bottom: 8px;
+    }
+
+    .social-icons {
+      margin-top: 8px;
+    }
+
+    .social-icons a {
+      color: #ffcc00;
+      margin: 0 8px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #fff;
+    }
+
+    /* ======= RESPONSIVE ======= */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      nav a {
+        margin: 10px;
+        font-size: 0.9rem;
+      }
+
+      .book img {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header>
+    <h1>Hasan's Book Store</h1>
+    <p>Read. Learn. Grow. Explore your next favorite story!</p>
+  </header>
+
+  <!-- ======= NAVIGATION ======= -->
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Categories</a>
+    <a href="#">Best Sellers</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+
+  <!-- ======= BOOK SECTION ======= -->
+  <section class="book-container">
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Atomic Habits" />
+      <div class="book-content">
+        <h3>Atomic Habits</h3>
+        <p>James Clear</p>
+        <p class="price">$12.99</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353" alt="The Psychology of Money" />
+      <div class="book-content">
+        <h3>The Psychology of Money</h3>
+        <p>Morgan Housel</p>
+        <p class="price">$11.49</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1495446815901-a7297e633e8d" alt="Ikigai" />
+      <div class="book-content">
+        <h3>Ikigai</h3>
+        <p>Héctor García</p>
+        <p class="price">$13.25</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765" alt="Rich Dad Poor Dad" />
+      <div class="book-content">
+        <h3>Rich Dad Poor Dad</h3>
+        <p>Robert Kiyosaki</p>
+        <p class="price">$9.99</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1553729459-efe14ef6055d" alt="Deep Work" />
+      <div class="book-content">
+        <h3>Deep Work</h3>
+        <p>Cal Newport</p>
+        <p class="price">$13.00</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="The Alchemist" />
+      <div class="book-content">
+        <h3>The Alchemist</h3>
+        <p>Paulo Coelho</p>
+        <p class="price">$10.50</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1544717305-2782549b5136" alt="Think Like a Monk" />
+      <div class="book-content">
+        <h3>Think Like a Monk</h3>
+        <p>Jay Shetty</p>
+        <p class="price">$14.99</p>
+      </div>
+    </div>
+
+    <div class="book">
+      <img src="https://images.unsplash.com/photo-1516979187457-637abb4f9353" alt="Start With Why" />
+      <div class="book-content">
+        <h3>Start With Why</h3>
+        <p>Simon Sinek</p>
+        <p class="price">$15.40</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <p>© 2025 Hasan's Book Store | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="#">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+    </div>
+  </footer>
+
+</body>
+</html>
